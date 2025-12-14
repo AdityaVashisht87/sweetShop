@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Sweet Shop Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h1>🍬 Sweet Shop</h1>
+    <div>
+        <button onclick="showLogin()">Login</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+</nav>
+
+<!-- AUTH -->
+<section id="auth-section">
+    <div class="card">
+        <h2>Login</h2>
+        <input type="email" id="email" placeholder="Email" />
+        <input type="password" id="password" placeholder="Password" />
+        <button onclick="login()">Login</button>
+        <p id="auth-msg"></p>
+    </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+
+    <!-- SEARCH -->
+    <div class="search-bar">
+        <input type="text" id="search" placeholder="Search sweet..." onkeyup="renderSweets()" />
+        <select id="categoryFilter" onchange="renderSweets()">
+            <option value="">All Categories</option>
+            <option value="Chocolate">Chocolate</option>
+            <option value="Candy">Candy</option>
+            <option value="Bakery">Bakery</option>
+        </select>
+    </div>
+
+    <!-- SWEETS -->
+    <div id="sweet-list" class="grid"></div>
+
+    <!-- ADMIN PANEL -->
+    <div id="admin-panel" class="hidden card">
+        <h2>Add Sweet (Admin)</h2>
+        <input id="s-name" placeholder="Name" />
+        <input id="s-category" placeholder="Category" />
+        <input id="s-price" type="number" placeholder="Price" />
+        <input id="s-qty" type="number" placeholder="Quantity" />
+        <button onclick="addSweet()">Add Sweet</button>
+    </div>
+
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
